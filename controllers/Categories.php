@@ -12,7 +12,7 @@
         require_once "views/categoryRegister.view.php";
       }
       if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-       $category = new Category($_POST['category_code'], $_POST['category_name']);  
+       $category = new Category($_POST['category_code'], $_POST['nameCategory']);  
        $category->create_category();
        header('Location: ?c=Categories&a=getAllCategories');
       }
@@ -24,7 +24,7 @@
       require_once "views/getAllCategories.view.php";
     } 
     // U: (Update). Actualizar Categoria
-  public function rolUpdate() {
+  public function categoryUpdate() {
     // Obtener Categoria por Id
     if ($_SERVER['REQUEST_METHOD'] == 'GET') {
       $category = new Category();

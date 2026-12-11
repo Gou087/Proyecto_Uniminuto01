@@ -45,10 +45,10 @@ class Rol {
   // C: (Create). Registrar Rol
   public function create_rol() {
     try {
-      $sql = 'INSERT INTO ROLES VALUES (:rolCode,:rolName)';
+      $sql = 'INSERT INTO ROLES VALUES (:rol_code,:rol_name)';
       $stmt = $this->dbh->prepare($sql);
-      $stmt->bindValue('rolCode', $this->getRolCode());
-      $stmt->bindValue('rolName', $this->getRolName());
+      $stmt->bindValue('rol_code', $this->getRolCode());
+      $stmt->bindValue('rol_name', $this->getRolName());
       $stmt->execute();
     } catch (Exception $e) {
       die($e->getMessage());
