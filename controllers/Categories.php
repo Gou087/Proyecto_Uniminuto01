@@ -17,14 +17,21 @@
        header('Location: ?c=Categories&a=getAllCategories');
       }
     }
+    // R: (Read). Consultar una Categoría
+      public function getCategoriesById(){
+    $category = new Category();
+    $category = $category->getcategory_bycode($_GET['idCategory']);
+    require_once "views/getCategoriesById.view.php";
+    }
+
     // R: (Read). Consultar Categorías
-    public function getAllCategories() {
+  public function getAllCategories() {
       $categories = new Category;
       $categories = $categories->read_categories();
       require_once "views/getAllCategories.view.php";
     } 
     // U: (Update). Actualizar Categoria
-  public function rolUpdate() {
+  public function categoryUpdate() {
     // Obtener Categoria por Id
     if ($_SERVER['REQUEST_METHOD'] == 'GET') {
       $category = new Category();

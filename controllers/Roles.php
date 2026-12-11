@@ -10,7 +10,7 @@
         require_once "views/rolRegister.view.php";
         }
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-          $rol = new Rol(null, $_POST['rol_name']);
+          $rol = new Rol(null, $_POST['nameRol']);
           $rol->create_rol();
           header("Location: ?c=Roles&a=getAllRoles");
       }
