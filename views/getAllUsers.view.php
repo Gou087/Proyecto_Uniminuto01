@@ -32,9 +32,9 @@
           <td><?php echo $user->getUserEmail(); ?></td>
           <td><?php echo $state[$user->getUserState()]; ?></td>
           <td>
-            <a href="?c=Roles&a=getRolById&idRol=<?php echo $user->getUserCode(); ?>">Consultar</a>
-            <a href="?c=Roles&a=rolUpdate&idRol=<?php echo $user->getUserCode(); ?>">Actualizar</a>
-            <a href="?c=Roles&a=rolDelete&idRol=<?php echo $user->getUserCode(); ?>">Eliminar</a>
+            <a href="?c=Users&a=getUserById&idUser=<?php echo $user->getUserCode(); ?>">Consultar</a>
+          <a href="?c=Users&a=userUpdate&idUser=<?php echo $user->getUserCode(); ?>">Actualizar</a>
+          <a href="?c=Users&a=userDelete&idUser=<?php echo $user->getUserCode(); ?>">Eliminar</a>
           </td>
         </tr>
       <?php endforeach; ?>

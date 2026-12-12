@@ -1,9 +1,10 @@
 <?php
 require_once "models/Rol.php";
 require_once "models/User.php";
+
 class Users {
   public function main() {}
-  
+
   // C: (Create). Registrar Usuario
   public function userRegister() {
     if ($_SERVER['REQUEST_METHOD'] == 'GET') {
@@ -29,6 +30,7 @@ class Users {
       header("Location: ?c=Users&a=getAllUsers");
     }
   }
+
   // R: (Read). Consultar Usuarios
   public function getAllUsers() {
     $state = ['Inactivo', 'Activo'];
@@ -36,34 +38,49 @@ class Users {
     $users = $users->read_users();
     require_once "views/getAllUsers.view.php";
   }
-  // R: (Read). Consultar un Rol
-  public function getRolById() {
-    $rol = new Rol();
-    $rol = $rol->getrol_bycode($_GET['idRol']);
-    require_once "views/getRolById.view.php";
+
+  // R: (Read). Consultar un Usuario
+  public function getUserById() {
+    $state = ['Inactivo', 'Activo'];
+    $user = new User;
+    $user = $user->getuser_bycode($_GET['idUser']);
+    require_once "views/getUserById.view.php";
   }
-  // U: (Update). Actualizar Rol
-  public function rolUpdate() {
-    // Obtener el Rol por Id
+
+  // U: (Update). Actualizar Usuario
+  public function userUpdate() {
     if ($_SERVER['REQUEST_METHOD'] == 'GET') {
-      $rol = new Rol();
-      $rol = $rol->getrol_bycode($_GET['idRol']);
-      require_once "views/rolUpdate.view.php";
+      $roles = new Rol();
+      $roles = $roles->read_roles();
+      $user = new User;
+      $user = $user->getuser_bycode($_GET['idUser']);
+      require_once "views/userUpdate.view.php";
     }
 
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-      // Actualizar el rol
-      $rolUpdate = new Rol;
-      $rolUpdate->setRolCode($_POST['rol_code']);
-      $rolUpdate->setRolName($_POST['rol_name']);
-      $rolUpdate->update_rol();
-      header("Location: ?c=Roles&a=getAllRoles");
+      $rol = new Rol();
+      $rol = $rol->getrol_bycode($_POST['rol_code']);
+
+      $user = new User(
+        $_POST['user_code'],
+        $_POST['user_name'],
+        $_POST['user_lastname'],
+        $_POST['user_id'],
+        $_POST['user_email'],
+        $_POST['user_pass'],
+        $_POST['user_state'],
+        $rol
+      );
+      $user->update_user();
+      header("Location: ?c=Users&a=getAllUsers");
     }
   }
-  // D: (Delete). Elimnar Rol
-  public function rolDelete() {
-    $rol = new Rol;
-    $rol->delete_rol($_GET['idRol']);
-    header("Location: ?c=Roles&a=getAllRoles");
+
+  // D: (Delete). Eliminar Usuario
+  public function userDelete() {
+    $user = new User;
+    $user->delete_user($_GET['idUser']);
+    header("Location: ?c=Users&a=getAllUsers");
   }
 }
+?>

@@ -25,14 +25,15 @@ class Rol {
     $this->rol_name = $rol_name;
   }
 
-  # Código Rol
+  ///Código Rol
   public function setRolCode($rol_code){
     $this->rol_code = $rol_code;
   }
-  public function getRolCode() {
+  public function getRolCode(){
     return $this->rol_code;
   }
-  # Nombre Rol
+
+  ///Nombre Rol
   public function setRolName($rol_name){
     $this->rol_name = $rol_name;
   }
@@ -41,11 +42,11 @@ class Rol {
   }
 
   // Métodos de Persistencia a la DB (CRUD)
-  
+
   // C: (Create). Registrar Rol
-  public function create_rol() {
+  public function create_rol(){
     try {
-      $sql = 'INSERT INTO ROLES VALUES (:rol_code,:rol_name)';
+      $sql = 'INSERT INTO ROLES VALUES (:rol_code, :rol_name)';
       $stmt = $this->dbh->prepare($sql);
       $stmt->bindValue('rol_code', $this->getRolCode());
       $stmt->bindValue('rol_name', $this->getRolName());
@@ -54,31 +55,35 @@ class Rol {
       die($e->getMessage());
     }
   }
+
   // R: (Read). Consultar Roles
-  public function read_roles() {
+  public function read_roles(){
     try {
-        $rolList = [];
-        $sql = 'SELECT * FROM ROLES';
-        $stmt = $this->dbh->query($sql);
-        foreach ($stmt->fetchAll() as $rol) {
-            $rolObj = new Rol;
-            $rolObj->setRolCode($rol['rol_code']);
-            $rolObj->setRolName($rol['rol_name']);
-            array_push($rolList, $rolObj);
-        }
-        return $rolList;
+      $rolList = [];
+      $stmt = $this->dbh->query('SELECT * FROM ROLES');
+      foreach ($stmt->fetchAll() as $rol) {
+        $rolObj = new Rol;
+        $rolObj->setRolCode($rol['rol_code']);
+        $rolObj->setRolName($rol['rol_name']);
+        array_push($rolList, $rolObj);
+      }
+      return $rolList;
     } catch (Exception $e) {
-        die($e->getMessage());
+      die($e->getMessage());
     }
   }
+
   // R: (Read). Consultar un Rol
   public function getrol_bycode($rolCode){
     try {
-      $sql = "SELECT * FROM ROLES WHERE rol_code=:rolCode";
+      $sql = 'SELECT * FROM ROLES WHERE rol_code = :rolCode';
       $stmt = $this->dbh->prepare($sql);
       $stmt->bindValue('rolCode', $rolCode);
       $stmt->execute();
       $rolDb = $stmt->fetch();
+      if (!$rolDb) {
+        die('No existe un rol con el código: ' . htmlspecialchars($rolCode ?? ''));
+      }
       $rol = new Rol;
       $rol->setRolCode($rolDb['rol_code']);
       $rol->setRolName($rolDb['rol_name']);
@@ -87,30 +92,31 @@ class Rol {
       die($e->getMessage());
     }
   }
+
   // U: (Update). Actualizar Rol
   public function update_rol(){
     try {
-        $sql = 'UPDATE ROLES SET
-                    rol_code = :rolCode,
-                    rol_name = :rolName
-                WHERE rol_code = :rolCode';
-        $stmt = $this->dbh->prepare($sql);
-        $stmt->bindValue('rolCode', $this->getRolCode());
-        $stmt->bindValue('rolName', $this->getRolName());
-        $stmt->execute();
+      $sql = 'UPDATE ROLES SET rol_name = :rolName
+              WHERE rol_code = :rolCode';
+      $stmt = $this->dbh->prepare($sql);
+      $stmt->bindValue('rolCode', $this->getRolCode());
+      $stmt->bindValue('rolName', $this->getRolName());
+      $stmt->execute();
     } catch (Exception $e) {
-        die($e->getMessage());
+      die($e->getMessage());
     }
   }
+
   // D: (Delete). Eliminar Rol
   public function delete_rol($rolCode){
     try {
-        $sql = 'DELETE FROM ROLES WHERE rol_code = :rolCode';
-        $stmt = $this->dbh->prepare($sql);
-        $stmt->bindValue('rolCode', $rolCode);
-        $stmt->execute();
+      $sql = 'DELETE FROM ROLES WHERE rol_code = :rolCode';
+      $stmt = $this->dbh->prepare($sql);
+      $stmt->bindValue('rolCode', $rolCode);
+      $stmt->execute();
     } catch (Exception $e) {
-        die($e->getMessage());
+      die($e->getMessage());
     }
   }
 }
+?>

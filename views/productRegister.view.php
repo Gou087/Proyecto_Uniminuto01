@@ -9,9 +9,8 @@
     <a href="?">Home</a>
     <h1>Productos</h1>
     <form action="" method="POST">
-        <label for="product_name">Nombre Producto</label>
+        <label for="nameProduct">Nombre Producto</label>
         <input type="text" id="product_name" name="product_name" placeholder="Nombre Producto">
-        <input type="submit" value="Enviar">
-    </form>
+        <input type="submit" value="Enviar">    
 </body>
 </html>

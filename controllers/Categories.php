@@ -11,10 +11,15 @@
         $categories = $categories->read_categories();
         require_once "views/categoryRegister.view.php";
       }
-      if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-       $category = new Category($_POST['category_code'], $_POST['category_name']);  
-       $category->create_category();
-       header('Location: ?c=Categories&a=getAllCategories');
+            if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+        $name = $_POST['nameCategory'] ?? $_POST['category_name'] ?? null;
+        if ($name === null) {
+          var_dump($_POST);
+          exit;
+        }
+        $category = new Category($_POST['category_code'], $name);
+        $category->create_category();
+        header('Location: ?c=Categories&a=getAllCategories');
       }
     }
     // R: (Read). Consultar una Categoría

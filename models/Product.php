@@ -1,8 +1,9 @@
 <?php
 class Product {
   private $dbh;
-private $category_code; 
-private $product_name;
+  private $product_code;
+  private $product_name;
+  private $category_code;
 
   public function __construct(){
     try {
@@ -19,60 +20,72 @@ private $product_name;
 
   public function __construct0(){}
 
-  # Constructor: Objeto 02 parametros
   public function __construct2($product_code, $product_name){
     $this->product_code = $product_code;
     $this->product_name = $product_name;
   }
-public function setCategoryCode($category_code){
-  $this->category_code = $category_code;
-}
-public function getCategoryCode(){
-  return $this->category_code;
-}
-  # Nombre Producto
+
+  // Código del producto
+  public function setProductCode($product_code){
+    $this->product_code = $product_code;
+  }
+  public function getProductCode(){
+    return $this->product_code;
+  }
+
+  // Nombre del producto
   public function setProductName($product_name){
     $this->product_name = $product_name;
   }
   public function getProductName(){
     return $this->product_name;
   }
-  // Metodos de Persistencia a la DB (CRUD)
-  // C: (Create). Registrar Producto
-public function create_product() {
-  try {
-    $sql = 'INSERT INTO PRODUCTS (category_code, product_name)
-            VALUES (:categoryCode, :productName)';
-    $stmt = $this->dbh->prepare($sql);
-    $stmt->bindValue('categoryCode', $this->getCategoryCode());
-    $stmt->bindValue('productName', $this->getProductName());
-    $stmt->execute();
-    $this->setProductCode($this->dbh->lastInsertId());
-  } catch (Exception $e) {
-    die($e->getMessage());
+
+  // Código de la categoría
+  public function setCategoryCode($category_code){
+    $this->category_code = $category_code;
   }
-}
-  // R: (Read). Consultar Productos
-  public function read_products() {
+  public function getCategoryCode(){
+    return $this->category_code;
+  }
+
+  // Registrar producto
+  public function create_product(){
     try {
-        $productList = [];
-        $sql = 'SELECT * FROM PRODUCTS';
-        $stmt = $this->dbh->query($sql);
-        foreach ($stmt->fetchAll() as $product) {
-            $productObj = new Product;
-            $productObj->setProductCode($product['product_code']);
-            $productObj->setProductName($product['product_name']);
-            array_push($productList, $productObj);
-        }
-        return $productList;
+      $sql = 'INSERT INTO PRODUCTS (category_code, product_name)
+              VALUES (:categoryCode, :productName)';
+      $stmt = $this->dbh->prepare($sql);
+      $stmt->bindValue('categoryCode', $this->getCategoryCode());
+      $stmt->bindValue('productName', $this->getProductName());
+      $stmt->execute();
+      $this->setProductCode($this->dbh->lastInsertId());
     } catch (Exception $e) {
-        die($e->getMessage());
+      die($e->getMessage());
     }
   }
-  // R: (Read). Consultar un Producto
+
+  // Consultar productos
+  public function read_products(){
+    try {
+      $productList = [];
+      $stmt = $this->dbh->query('SELECT * FROM PRODUCTS');
+      foreach ($stmt->fetchAll() as $product) {
+        $productObj = new Product;
+        $productObj->setProductCode($product['product_code']);
+        $productObj->setProductName($product['product_name']);
+        $productObj->setCategoryCode($product['category_code']);
+        array_push($productList, $productObj);
+      }
+      return $productList;
+    } catch (Exception $e) {
+      die($e->getMessage());
+    }
+  }
+
+  // Consultar un producto
   public function getproduct_bycode($productCode){
     try {
-      $sql = "SELECT * FROM PRODUCTS WHERE product_code=:productCode";
+      $sql = 'SELECT * FROM PRODUCTS WHERE product_code = :productCode';
       $stmt = $this->dbh->prepare($sql);
       $stmt->bindValue('productCode', $productCode);
       $stmt->execute();
@@ -80,35 +93,37 @@ public function create_product() {
       $product = new Product;
       $product->setProductCode($productDb['product_code']);
       $product->setProductName($productDb['product_name']);
+      $product->setCategoryCode($productDb['category_code']);
       return $product;
     } catch (Exception $e) {
       die($e->getMessage());
     }
   }
-  // U: (Update). Actualizar Producto
+
+  // Actualizar producto
   public function update_product(){
     try {
-        $sql = 'UPDATE PRODUCTS SET
-                    product_code = :productCode,
-                    product_name = :productName
-                WHERE product_code = :productCode';
-        $stmt = $this->dbh->prepare($sql);
-        $stmt->bindValue('productCode', $this->getProductCode());
-        $stmt->bindValue('productName', $this->getProductName());
-        $stmt->execute();
+      $sql = 'UPDATE PRODUCTS SET product_name = :productName
+              WHERE product_code = :productCode';
+      $stmt = $this->dbh->prepare($sql);
+      $stmt->bindValue('productCode', $this->getProductCode());
+      $stmt->bindValue('productName', $this->getProductName());
+      $stmt->execute();
     } catch (Exception $e) {
-        die($e->getMessage());
+      die($e->getMessage());
     }
   }
-  // D: (Delete). Eliminar Producto
+
+  // Eliminar producto
   public function delete_product($productCode){
     try {
-        $sql = 'DELETE FROM PRODUCTS WHERE product_code = :productCode';
-        $stmt = $this->dbh->prepare($sql);
-        $stmt->bindValue('productCode', $productCode);
-        $stmt->execute();
+      $sql = 'DELETE FROM PRODUCTS WHERE product_code = :productCode';
+      $stmt = $this->dbh->prepare($sql);
+      $stmt->bindValue('productCode', $productCode);
+      $stmt->execute();
     } catch (Exception $e) {
-        die($e->getMessage());
+      die($e->getMessage());
     }
   }
 }
+?>
